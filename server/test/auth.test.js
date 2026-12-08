@@ -55,6 +55,7 @@ test('an organization cannot reach another organization\'s event or registration
   await stranger.put(`${base}/tickets`).send({}).expect(404);
   await stranger.post(`${base}/status`).send({ action: 'cancel' }).expect(404);
   await stranger.delete(base).expect(404);
+  await stranger.get(`${base}/daily-registrations`).expect(404);
   await stranger.get(`${base}/registrations`).expect(404);
   await stranger.get(`${base}/registrations/export`).expect(404);
   await stranger.get(`${base}/registrations/${registration.id}`).expect(404);
