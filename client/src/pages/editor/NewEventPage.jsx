@@ -1,0 +1,60 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { useNavigate, useOutletContext } from 'react-router';
+import { toast } from 'sonner';
+import { DetailsFields } from '@/components/event/DetailsFields';
+import { UnsavedChangesDialog } from '@/components/event/StepFooter';
+import { emptyDetails, toDetailsBody, validateDetails } from '@/components/event/detailsDraft';
+import { Button } from '@/components/ui/Button';
+import { useDraft } from '@/hooks/useDraft';
+import { useTitle } from '@/hooks/useTitle';
+import { api } from '@/lib/api';
+import { StepNav } from './EditorLayout';
+
+export function NewEventPage() {
+  useTitle('New event');
+  const { organization } = useOutletContext();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { draft, setDraft, markSaved, blocker } = useDraft(() => emptyDetails(organization));
+  const [errors, setErrors] = useState({});
+
+  const create = useMutation({
+    mutationFn: () => api.post('/events', toDetailsBody(draft)),
+    onSuccess: ({ event }) => {
+      queryClient.setQueryData(['event', event.id], event);
+      queryClient.invalidateQueries({ queryKey: ['events'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      markSaved(draft);
+      toast.success('Draft created. Now design the page.');
+      navigate(`/events/${event.id}/edit/page`, { replace: true });
+    },
+    onError: (error) => {
+      setErrors(error.fields ?? {});
+      toast.error(error.message);
+    },
+  });
+
+  const handleCreate = () => {
+    const found = validateDetails(draft);
+    setErrors(found);
+    if (Object.keys(found).length) toast.error('Please check the highlighted fields');
+    else create.mutate();
+  };
+
+  return (
+    <div>
+      <h1 className="mb-4 font-display text-2xl font-bold">New event</h1>
+      <StepNav />
+      <div className="pt-6">
+        <DetailsFields draft={draft} errors={errors} update={(changes) => setDraft((current) => ({ ...current, ...changes }))} />
+      </div>
+      <div className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 sm:-mx-6 sm:px-6">
+        <p className="text-sm text-muted">Saved as a draft. Nobody sees it until you publish.</p>
+        <Button loading={create.isPending} onClick={handleCreate}>Create draft <ArrowRight className="size-4" aria-hidden /></Button>
+      </div>
+      <UnsavedChangesDialog blocker={blocker} />
+    </div>
+  );
+}

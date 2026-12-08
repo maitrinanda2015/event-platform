@@ -17,9 +17,14 @@
     "start": "npm start -w server",
     "seed": "npm run seed -w server",
     "test": "npm test -w server",
-    "lint": "npm run lint -w client"
+    "lint": "eslint ."
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "@eslint/js": "^9.39.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0"
   }
 }

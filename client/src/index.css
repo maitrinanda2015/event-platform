@@ -68,3 +68,29 @@
 dialog::backdrop {
   background: rgb(20 33 30 / 0.5);
 }
+
+/* Event landing pages. Colors come from the organizer's theme (see lib/theme.js); the softer
+   tones are mixed from them, so any palette stays consistent. */
+.landing {
+  --lp-muted: color-mix(in srgb, var(--lp-text) 72%, var(--lp-bg));
+  --lp-line: color-mix(in srgb, var(--lp-text) 18%, var(--lp-bg));
+  --lp-surface: color-mix(in srgb, var(--lp-text) 5%, var(--lp-bg));
+  --lp-danger: color-mix(in srgb, #d92d20 75%, var(--lp-text));
+  --focus: var(--lp-text);
+  background: var(--lp-bg);
+  color: var(--lp-text);
+  font-family: var(--lp-font);
+}
+
+@layer components {
+  .lp-control {
+    @apply block min-h-11 w-full rounded-(--lp-radius) border border-(--lp-line) bg-(--lp-bg) px-3 py-2 text-base text-(--lp-text) placeholder:text-(--lp-muted);
+    color-scheme: var(--lp-scheme);
+  }
+  .lp-control[aria-invalid='true'] {
+    @apply border-(--lp-danger);
+  }
+  .lp-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-(--lp-radius) px-6 py-2 font-semibold transition-opacity hover:opacity-90 disabled:opacity-60;
+  }
+}

@@ -1,6 +1,5 @@
 import multer from 'multer';
 import { MAX_FILE_MB } from '../../../shared/constants.js';
-import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 
 export function notFound(req, res, next) {

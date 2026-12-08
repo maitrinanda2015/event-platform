@@ -18,7 +18,7 @@ export function formatTimeRange({ startsAt, endsAt, timezone }) {
 
 export const formatNumber = (value) => new Intl.NumberFormat('en-IN').format(value);
 
-export const plural = (count, word) => `${formatNumber(count)} ${word}${count === 1 ? '' : 's'}`;
+export const plural = (count, one, many = `${one}s`) => `${formatNumber(count)} ${count === 1 ? one : many}`;
 
 const pad = (value) => String(value).padStart(2, '0');
 
