@@ -2,7 +2,7 @@
 
 An event management and registration platform. Organizations sign up, create events, build a public page for each event without code, collect free registrations and manage participants from a dashboard.
 
-- **Live demo:** _add your deployment link_
+- **Live demo:** https://event-platform-clle.onrender.com (example event: [/event/techfest-2027](https://event-platform-clle.onrender.com/event/techfest-2027)). It runs on a free plan, so the first visit can take about a minute.
 - **Demo video:** _add your video link_
 
 ## Tech stack
@@ -46,6 +46,8 @@ npm run dev    # API on :5000, site on http://localhost:5173
 | --- | --- | --- | --- |
 | Organization | `/login` | `demo@marquee.test` | `Demo@12345` |
 | Platform admin | `/admin/login` | `admin@marquee.test` | `Admin@12345` |
+
+The organization account also works on the live demo. The live admin password is different and is shared privately with reviewers.
 
 The seed prints the address of a published example event. Running it again resets the demo organization and leaves others alone.
 
