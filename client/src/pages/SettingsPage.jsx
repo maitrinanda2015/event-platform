@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
 import { useOutletContext } from 'react-router';
 import { toast } from 'sonner';
 import { isValidPhone } from '@shared/formValidation';
@@ -9,16 +8,24 @@ import { TextAreaField, TextField } from '@/components/ui/Field';
 import { ImageUpload } from '@/components/ui/ImageUpload';
 import { useDraft } from '@/hooks/useDraft';
 import { useTitle } from '@/hooks/useTitle';
+import { useValidation } from '@/hooks/useValidation';
 import { api } from '@/lib/api';
 
 const toDraft = ({ name, phone, description, logo }) => ({ name, phone, description, logo });
+
+function validate({ name, phone }) {
+  const errors = {};
+  if (!name.trim()) errors.name = 'Organization name is required';
+  if (!isValidPhone(phone.trim())) errors.phone = 'Enter a valid phone number, 7 to 15 digits';
+  return errors;
+}
 
 export function SettingsPage() {
   useTitle('Organization');
   const { organization } = useOutletContext();
   const queryClient = useQueryClient();
   const { draft, setDraft, isDirty, markSaved, blocker } = useDraft(() => toDraft(organization));
-  const [errors, setErrors] = useState({});
+  const { errors, check, showServerErrors } = useValidation(draft, validate);
 
   const save = useMutation({
     mutationFn: () => api.put('/auth/me', draft),
@@ -28,18 +35,14 @@ export function SettingsPage() {
       toast.success('Saved');
     },
     onError: (error) => {
-      setErrors(error.fields ?? {});
+      showServerErrors(error.fields);
       toast.error(error.message);
     },
   });
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const found = {};
-    if (!draft.name.trim()) found.name = 'Organization name is required';
-    if (!isValidPhone(draft.phone.trim())) found.phone = 'Enter a valid phone number, 7 to 15 digits';
-    setErrors(found);
-    if (Object.keys(found).length === 0) save.mutate();
+    if (check()) save.mutate();
   };
 
   const bind = (field) => ({ value: draft[field], error: errors[field], onChange: (value) => setDraft((current) => ({ ...current, [field]: value })) });

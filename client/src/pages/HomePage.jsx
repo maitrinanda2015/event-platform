@@ -48,7 +48,7 @@ export function HomePage() {
             <div className="mb-3 max-w-sm"><Segmented label="Try a template" options={Object.entries(TEMPLATES)} value={template} onChange={setTemplate} /></div>
             {/* The real page component with example content. `inert` keeps its form out of the tab order. */}
             <div inert className="h-[28rem] overflow-hidden rounded-xl border-4 border-ink sm:h-[34rem]">
-              <LandingPage event={sampleEvent(template)} isPreview />
+              <div style={{ zoom: 0.75 }}><LandingPage event={sampleEvent(template)} isPreview /></div>
             </div>
           </div>
         </section>

@@ -1,5 +1,5 @@
 import { ImagePlus, LoaderCircle, Trash2 } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { MAX_FILE_MB } from '@shared/constants';
 import { uploadImage } from '@/lib/api';
 import { Button } from './Button';
@@ -10,6 +10,12 @@ export function ImageUpload({ label, hint, value, onChange, error, shape = 'h-32
   const [uploadError, setUploadError] = useState('');
   const messageId = useId();
   const message = uploadError || error;
+
+  // An upload takes a moment. Calling the newest onChange keeps whatever was typed meanwhile.
+  const latestOnChange = useRef(onChange);
+  useEffect(() => {
+    latestOnChange.current = onChange;
+  });
 
   const handleFile = async (event) => {
     const file = event.target.files[0];
@@ -22,7 +28,8 @@ export function ImageUpload({ label, hint, value, onChange, error, shape = 'h-32
     }
     setIsUploading(true);
     try {
-      onChange(await uploadImage(file));
+      const url = await uploadImage(file);
+      latestOnChange.current(url);
     } catch (failure) {
       setUploadError(failure.message);
     } finally {

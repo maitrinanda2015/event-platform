@@ -2,7 +2,7 @@ const TONES = {
   success: 'bg-brand-soft text-brand-dark',
   warning: 'bg-warn-soft text-warn',
   danger: 'bg-danger-soft text-danger',
-  neutral: 'bg-ground text-muted',
+  neutral: 'bg-line text-ink',
 };
 
 export function Badge({ tone = 'neutral', children }) {

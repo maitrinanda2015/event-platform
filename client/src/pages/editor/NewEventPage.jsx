@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ArrowRight } from 'lucide-react';
-import { useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router';
 import { toast } from 'sonner';
 import { DetailsFields } from '@/components/event/DetailsFields';
@@ -9,6 +8,7 @@ import { emptyDetails, toDetailsBody, validateDetails } from '@/components/event
 import { Button } from '@/components/ui/Button';
 import { useDraft } from '@/hooks/useDraft';
 import { useTitle } from '@/hooks/useTitle';
+import { useValidation } from '@/hooks/useValidation';
 import { api } from '@/lib/api';
 import { StepNav } from './EditorLayout';
 
@@ -18,7 +18,7 @@ export function NewEventPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { draft, setDraft, markSaved, blocker } = useDraft(() => emptyDetails(organization));
-  const [errors, setErrors] = useState({});
+  const validation = useValidation(draft, validateDetails);
 
   const create = useMutation({
     mutationFn: () => api.post('/events', toDetailsBody(draft)),
@@ -27,20 +27,18 @@ export function NewEventPage() {
       queryClient.invalidateQueries({ queryKey: ['events'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       markSaved(draft);
-      toast.success('Draft created. Now design the page.');
+      toast.success('Draft created. Now design the page.', { id: 'save' });
       navigate(`/events/${event.id}/edit/page`, { replace: true });
     },
     onError: (error) => {
-      setErrors(error.fields ?? {});
-      toast.error(error.message);
+      validation.showServerErrors(error.fields);
+      toast.error(error.message, { id: 'save' });
     },
   });
 
   const handleCreate = () => {
-    const found = validateDetails(draft);
-    setErrors(found);
-    if (Object.keys(found).length) toast.error('Please check the highlighted fields');
-    else create.mutate();
+    if (validation.check()) create.mutate();
+    else toast.error('Please check the highlighted fields', { id: 'save' });
   };
 
   return (
@@ -48,7 +46,7 @@ export function NewEventPage() {
       <h1 className="mb-4 font-display text-2xl font-bold">New event</h1>
       <StepNav />
       <div className="pt-6">
-        <DetailsFields draft={draft} errors={errors} update={(changes) => setDraft((current) => ({ ...current, ...changes }))} />
+        <DetailsFields draft={draft} errors={validation.errors} update={(changes) => setDraft((current) => ({ ...current, ...changes }))} />
       </div>
       <div className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 sm:-mx-6 sm:px-6">
         <p className="text-sm text-muted">Saved as a draft. Nobody sees it until you publish.</p>

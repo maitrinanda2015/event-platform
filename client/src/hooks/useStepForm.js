@@ -1,8 +1,11 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { useDraft } from './useDraft';
 import { useSaveEvent } from './useEvent';
+import { useValidation } from './useValidation';
+
+// One id, so a success message replaces an earlier error instead of stacking on it.
+const TOAST = { id: 'save' };
 
 /**
  * What every step of the event editor needs: a local draft, validation, saving and moving on.
@@ -15,31 +18,30 @@ export function useStepForm({ event, path, toDraft, toBody = (draft) => draft, v
   const navigate = useNavigate();
   const saveEvent = useSaveEvent(event.id);
   const { draft, setDraft, isDirty, markSaved, blocker } = useDraft(() => toDraft(event));
-  const [errors, setErrors] = useState({});
+  const validation = useValidation(draft, validate);
 
   const save = async ({ andContinue = false } = {}) => {
-    const found = validate(draft);
-    setErrors(found);
-    if (Object.keys(found).length) {
-      toast.error('Please check the highlighted fields');
+    if (!validation.check()) {
+      toast.error('Please check the highlighted fields', TOAST);
       return;
     }
     try {
       if (isDirty) {
         const updated = await saveEvent.mutateAsync({ path, body: toBody(draft) });
         markSaved(toDraft(updated));
-        toast.success('Saved');
+        validation.reset();
+        toast.success('Saved', TOAST);
       }
       if (andContinue) navigate(`/events/${event.id}/edit/${nextStep}`);
     } catch (error) {
-      setErrors(error.fields ?? {});
-      toast.error(error.message);
+      validation.showServerErrors(error.fields);
+      toast.error(error.message, TOAST);
     }
   };
 
   return {
     draft,
-    errors,
+    errors: validation.errors,
     update: (changes) => setDraft((current) => ({ ...current, ...changes })),
     footer: { isDirty, isSaving: saveEvent.isPending, onSave: save, blocker },
   };

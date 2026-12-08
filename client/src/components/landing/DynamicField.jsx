@@ -83,6 +83,7 @@ export function DynamicField({ field, value, error, onChange }) {
         {field.required ? <span aria-hidden> *</span> : <span className="font-normal text-(--lp-muted)"> (optional)</span>}
       </Label>
       <Control
+        key={field.type}
         field={field}
         value={value}
         onChange={onChange}

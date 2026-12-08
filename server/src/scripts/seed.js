@@ -104,7 +104,7 @@ async function addRegistrations(event, count, daysAgo) {
       [NAME_FIELD_ID]: name, [EMAIL_FIELD_ID]: email, phone, college: pick(COLLEGES, index),
       year: pick(techFestFields[4].options, index), interests: techFestFields[5].options.slice(0, 1 + (index % 3)),
     };
-    const ticket = event.tickets[index % 5 === 0 ? event.tickets.length - 1 : index % event.tickets.length];
+    const ticket = event.tickets[index % 8 === 0 ? 2 : index % 2]; // Few VIPs, the rest evenly split
     // Squaring puts more registrations on recent days.
     const createdAt = new Date(Date.now() - (daysAgo * (1 - ((index + 1) / (count + 1)) ** 0.5) * DAY + (index % 7) * HOUR / 2));
     return {

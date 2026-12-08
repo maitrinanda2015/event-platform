@@ -62,7 +62,7 @@ function ClassicHero({ event, image, onRegister }) {
 function SplitHero({ event, image, onRegister }) {
   return (
     <header className="grid @4xl:min-h-[34rem] @4xl:grid-cols-2">
-      <div className="flex min-w-0 flex-col items-start justify-center px-5 py-12 @2xl:px-12">
+      <div className="flex min-w-0 flex-col items-start justify-center px-5 py-12 @2xl:px-12 @4xl:pl-[max(3rem,calc(50cqw-33rem))]">
         <HeroText event={event} headingClass="max-w-full text-4xl @2xl:text-5xl" />
         <Facts event={event} className="mt-7 text-(--lp-muted)" />
         <RegisterButton event={event} onRegister={onRegister} />

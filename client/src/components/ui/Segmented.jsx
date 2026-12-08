@@ -6,7 +6,7 @@ export function Segmented({ label, value, onChange, options }) {
   return (
     <fieldset>
       <legend className="mb-1.5 text-sm font-semibold">{label}</legend>
-      <div className="flex gap-1 rounded-lg bg-ground p-1">
+      <div className="flex gap-1 rounded-lg bg-line/60 p-1">
         {options.map(([optionValue, optionLabel]) => (
           <label
             key={optionValue}

@@ -3,7 +3,7 @@ import { randomInt } from 'node:crypto';
 export function slugify(text) {
   const slug = text
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '') // accents split off by NFKD
+    .replace(/[\u0300-\u036f]/g, '') // accents split off by NFKD
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .slice(0, 60)

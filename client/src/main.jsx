@@ -11,7 +11,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
-      <Toaster position="top-center" richColors />
+      <Toaster position="bottom-center" offset={84} mobileOffset={84} richColors />
     </QueryClientProvider>
   </StrictMode>,
 );

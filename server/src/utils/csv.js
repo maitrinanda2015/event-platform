@@ -9,5 +9,5 @@ function toCell(value) {
 
 /** The leading BOM makes Excel read the file as UTF-8. */
 export function toCsv(headers, rows) {
-  return `﻿${[headers, ...rows].map((row) => row.map(toCell).join(',')).join('\r\n')}\r\n`;
+  return `\ufeff${[headers, ...rows].map((row) => row.map(toCell).join(',')).join('\r\n')}\r\n`;
 }
