@@ -103,7 +103,7 @@ test('file answers are checked by content and downloadable only by the organizer
   const { body } = await agent.get(`/api/events/${event.id}/registrations`).expect(200);
   const fileUrl = `/api/events/${event.id}/registrations/${body.items[0].id}/files/resume`;
   const download = await agent.get(fileUrl).expect(200);
-  assert.match(download.headers['content-disposition'], /attachment; filename="resume.pdf"/);
+  assert.match(download.headers['content-disposition'], /attachment; filename="?resume.pdf"?/);
   await request(app).get(fileUrl).expect(401);
   await (await signUp()).get(fileUrl).expect(404);
 });

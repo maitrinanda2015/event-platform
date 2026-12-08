@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/lora';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/nunito';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
+
+  --color-ink: #14211e;
+  --color-muted: #566661;
+  --color-line: #dbe3e0;
+  --color-ground: #f3f6f5;
+  --color-brand: #0b5d51;
+  --color-brand-dark: #08463d;
+  --color-brand-soft: #e2f0ec;
+  --color-bulb: #f5b83d;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fcebe9;
+  --color-warn: #7a4f00;
+  --color-warn-soft: #fdf1d6;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary,
+  select,
+  label:has(input[type='file'], input[type='radio'], input[type='checkbox']) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus, var(--color-brand));
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .control {
+    @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-muted/70 disabled:bg-ground disabled:text-muted sm:text-sm;
+  }
+  .control[aria-invalid='true'] {
+    @apply border-danger;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(20 33 30 / 0.5);
+}
