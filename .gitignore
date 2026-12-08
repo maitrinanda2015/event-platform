@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+# Uploaded files and locally captured emails
+server/storage/
+.DS_Store
